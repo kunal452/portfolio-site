@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kunal Patel — AI & Machine Learning Engineer</title>
+  <meta name="description" content="Portfolio of Kunal Patel — AI & Machine Learning Engineer specializing in Autonomous AI Agents, Semantic Search NLP, LLM Architectures (MCP, Claude API), and Computer Vision.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #07090e;
+      --bg-surface: #0e121b;
+      --bg-card: #131926;
+      --bg-card-hover: #182030;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.3);
+      
+      --cyan: #38bdf8;
+      --cyan-glow: rgba(56, 189, 248, 0.18);
+      --teal: #2dd4bf;
+      --teal-glow: rgba(45, 212, 191, 0.18);
+      --indigo: #818cf8;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-faint: #64748b;
+      
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient background mesh */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(129, 140, 248, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(45, 212, 191, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Subtle grid overlay */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* TYPOGRAPHY UTILS */
+    .mono { font-family: var(--font-mono); }
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 20%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-cyan {
+      background: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: rgba(7, 9, 14, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
+      animation: pulse-glow 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s, transform 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-links .num {
+      color: var(--text-faint);
+      font-size: 11px;
+    }
+
+    .nav-btn {
+      padding: 7px 16px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 6px;
+      color: var(--cyan) !important;
+      font-weight: 600;
+      transition: all 0.2s !important;
+    }
+
+    .nav-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--cyan);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding-top: 150px;
+      padding-bottom: 100px;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-terminal {
+      background: rgba(14, 18, 27, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      width: fit-content;
+      margin-bottom: 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-terminal .prompt {
+      color: var(--text-faint);
+    }
+
+    .hero-terminal .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 14px;
+      background: var(--cyan);
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero h1 {
+      font-size: clamp(40px, 6.5vw, 76px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero-role {
+      font-size: clamp(18px, 2.8vw, 28px);
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-role .pill {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      padding: 4px 12px;
+      background: rgba(129, 140, 248, 0.12);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      color: #a5b4fc;
+      border-radius: 20px;
+    }
+
+    .hero p.lead {
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: var(--text-muted);
+      max-width: 740px;
+      margin-bottom: 40px;
+      font-weight: 400;
+      line-height: 1.65;
+    }
+
+    .hero p.lead strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .btn-primary {
+      padding: 13px 28px;
+      background: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 100%);
+      color: #07090e;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-secondary {
+      padding: 13px 24px;
+      background: var(--bg-surface);
+      color: var(--text);
+      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--bg-card);
+      transform: translateY(-2px);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 28px;
+      background: rgba(14, 18, 27, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .metric-card {
+      position: relative;
+    }
+
+    .metric-card:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -10px;
+      top: 10%;
+      height: 80%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .metric-num {
+      font-family: var(--font-mono);
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.1;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+
+    .metric-num span {
+      font-size: 18px;
+      color: var(--teal);
+    }
+
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* SECTION COMMON */
+    section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-eyebrow::before {
+      content: '//';
+      color: var(--text-faint);
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 680px;
+      margin-bottom: 48px;
+    }
+
+    /* INTERACTIVE LIVE DEMO WIDGET */
+    .demo-sandbox {
+      background: linear-gradient(180deg, var(--bg-surface) 0%, #0a0d14 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 80px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(56, 189, 248, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .demo-sandbox::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--teal), var(--indigo));
+    }
+
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    .demo-input-box {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .demo-input {
+      flex: 1;
+      min-width: 260px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .demo-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 15px var(--cyan-glow);
+    }
+
+    .demo-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      align-items: center;
+    }
+
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .demo-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .result-stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      transition: border-color 0.2s;
+    }
+
+    .result-stat-card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .result-stat-card .r-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .result-stat-card .r-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-intent {
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .intent-trans { background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); }
+    .intent-info { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .intent-nav { background: rgba(129, 140, 248, 0.15); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.3); }
+
+    .score-meter {
+      height: 6px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 3px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .score-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--cyan));
+      border-radius: 3px;
+      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* EXPERIENCE TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 12px;
+      bottom: 20px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan) 0%, var(--indigo) 60%, transparent 100%);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 56px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -36px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .timeline-item.alt .timeline-dot {
+      border-color: var(--indigo);
+      box-shadow: 0 0 10px var(--indigo);
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      transition: all 0.25s ease;
+    }
+
+    .timeline-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .tl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tl-role {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tl-org {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .tl-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tl-bullets li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .tl-bullets li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .tl-bullets li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      top: 0px;
+      color: var(--cyan);
+      font-size: 16px;
+    }
+
+    .highlight-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--cyan);
+      border-radius: 4px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    /* PROJECTS GRID */
+    .project-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .proj-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .proj-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.08);
+    }
+
+    .proj-card:hover::before {
+      opacity: 1;
+    }
+
+    .proj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .proj-cat-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .proj-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .proj-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .proj-metrics-box {
+      background: rgba(7, 9, 14, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .proj-metric-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proj-metric-item .p-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .proj-metric-item .p-lbl {
+      font-size: 11px;
+      color: var(--text-faint);
+    }
+
+    .proj-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .proj-stack span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* SKILLS MATRIX */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.25s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(56, 189, 248, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .skill-card h3 {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: rgba(45, 212, 191, 0.08);
+    }
+
+    /* EDUCATION & CERTIFICATIONS */
+    .edu-certs-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+    }
+
+    @media (max-width: 850px) {
+      .edu-certs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .edu-card h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .edu-card .inst {
+      color: var(--cyan);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .edu-card .meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-faint);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .cert-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .cert-item:hover {
+      border-color: var(--cyan-glow);
+    }
+
+    .cert-icon {
+      color: var(--teal);
+      font-size: 18px;
+      font-family: var(--font-mono);
+    }
+
+    .cert-item h5 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .cert-item p {
+      font-size: 12px;
+      color: var(--text-faint);
+      font-family: var(--font-mono);
+    }
+
+    /* CONTACT / CTA */
+    .contact-card {
+      background: linear-gradient(180deg, var(--bg-card) 0%, #0b0e16 100%);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 18px;
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-card p {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 36px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .contact-direct-info {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-chip {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .info-chip:hover {
+      color: var(--cyan);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--teal);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-metrics {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 24px;
+      }
+      .metric-card:nth-child(2)::after {
+        display: none;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+      .metric-card::after {
+        display: none !important;
+      }
+      .demo-sandbox {
+        padding: 20px;
+      }
+    }
+
+    /* Fade-in scroll animations */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid-overlay"></div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="container">
+      <a href="#" class="nav-brand">
+        <span class="status-dot"></span>
+        <span>kunal.patel</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about"><span class="num">01.</span>About</a></li>
+        <li><a href="#experience"><span class="num">02.</span>Experience</a></li>
+        <li><a href="#projects"><span class="num">03.</span>Projects</a></li>
+        <li><a href="#demo"><span class="num">04.</span>Interactive NLP</a></li>
+        <li><a href="#skills"><span class="num">05.</span>Skills</a></li>
+        <li><a href="mailto:kunallion0445@gmail.com" class="nav-btn">Get In Touch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-terminal">
+        <span class="prompt">kunal@ai-core:~$</span>
+        <span id="typed-text"></span><span class="cursor"></span>
+      </div>
+
+      <h1 class="gradient-text">
+        Engineering AI Systems That Understand Intent &amp; Scale Autonomously.
+      </h1>
+
+      <div class="hero-role">
+        <span>Kunal Patel</span>
+        <span class="pill">AI &amp; Machine Learning Engineer</span>
+        <span class="pill">Autonomous Agents &amp; Semantic NLP</span>
+      </div>
+
+      <p class="lead">
+        Computer Science undergraduate building <strong>production-ready NLP semantic clustering</strong>, <strong>Claude API &amp; Model Context Protocol (MCP) agent workflows</strong>, and <strong>real-time biometric vision systems</strong>. Experienced in translating raw high-dimensional embeddings into actionable, high-impact business deliverables.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">
+          Explore Projects
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#demo" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          Try Live NLP Sandbox
+        </a>
+        <a href="https://github.com/kunal452" target="_blank" rel="noopener" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <div class="metric-num">~40<span>%</span></div>
+          <div class="metric-label">Taxonomy Categorization Overhead Reduction via HDBSCAN</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">10,000<span>+</span></div>
+          <div class="metric-label">Unstructured Queries Clustered via Sentence-Transformers</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">25<span>%</span></div>
+          <div class="metric-label">Acceleration in Data Ingestion &amp; Feature Extraction Pipelines</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">94<span>%</span></div>
+          <div class="metric-label">Facial Biometric Precision across 5,000+ Image Dataset</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE NLP LIVE SANDBOX -->
+  <section id="demo" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-eyebrow">Interactive Demo</div>
+      <h2 class="section-title">Live Semantic Search &amp; Intent Scoring Engine</h2>
+      <p class="section-subtitle">
+        Test a live client-side simulation of the unsupervised semantic clustering and opportunity scoring model. Select a query or input custom text to see real-time vector intent extraction:
+      </p>
+
+      <div class="demo-sandbox">
+        <div class="demo-header">
+          <div>
+            <h3 style="font-size: 18px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+              <span>Semantic Gap &amp; Intent Pipeline</span>
+              <span class="demo-badge">all-MiniLM-L6-v2 Simulation</span>
+            </h3>
+            <p style="font-size: 13.5px; color: var(--text-muted);">Simulating vector similarity, intent distribution &amp; multi-variable opportunity score</p>
+          </div>
+          <span class="status-badge"><span class="status-dot"></span> Pipeline Ready</span>
+        </div>
+
+        <div class="demo-input-box">
+          <input type="text" id="sandbox-query" class="demo-input" value="buy enterprise autonomous ai agent subscription plan" placeholder="Type a search query (e.g., 'best vector database tutorial', 'pricing for llm api')">
+          <button id="analyze-btn" class="btn-primary" style="padding: 12px 20px;">Analyze Query</button>
+        </div>
+
+        <div class="demo-presets">
+          <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint);">Try presets:</span>
+          <button class="preset-btn active" data-q="buy enterprise autonomous ai agent subscription plan">Enterprise AI Plan</button>
+          <button class="preset-btn" data-q="how to cluster unstructured search queries with sentence transformers">NLP Clustering Tutorial</button>
+          <button class="preset-btn" data-q="anthropic model context protocol documentation login">Anthropic MCP Login</button>
+          <button class="preset-btn" data-q="fastest biometrics face recognition python library github">FaceNet Biometrics</button>
+          <button class="preset-btn" data-q="content cannibalization audit tool vs competitors">Cannibalization Audit</button>
+        </div>
+
+        <div class="demo-results-grid">
+          <div class="result-stat-card">
+            <div class="r-label">Detected Intent Category</div>
+            <div class="r-val" id="res-intent"><span class="tag-intent intent-trans">Transactional (89%)</span></div>
+          </div>
+          <div class="result-stat-card">
+            <div class="r-label">Semantic Cluster Topic</div>
+            <div class="r-val" id="res-cluster" style="color: var(--cyan); font-size: 15px;">#04: AI Agent Platform &amp; Pricing</div>
+          </div>
+          <div class="result-stat-card">
+            <div class="r-label">Opportunity Score</div>
+            <div class="r-val" id="res-score" style="color: var(--teal);">88.4 / 100</div>
+            <div class="score-meter"><div id="res-bar" class="score-bar" style="width: 88.4%;"></div></div>
+          </div>
+          <div class="result-stat-card">
+            <div class="r-label">Recommended Action</div>
+            <div class="r-val" id="res-action" style="font-size: 13px; color: var(--text-muted); font-weight: 500;">High intent gap: Create targeted high-conversion landing page</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE SECTION -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-eyebrow">Career Experience</div>
+      <h2 class="section-title">Where I've Built &amp; Shipped</h2>
+      <p class="section-subtitle">
+        Hands-on engineering across Autonomous LLM Agents, Semantic Search &amp; Clustering Pipelines, and Scalable Backend Architectures.
+      </p>
+
+      <div class="timeline">
+        
+        <!-- Experience 1: NLP / Semantic Search Intern -->
+        <div class="timeline-item fade-in-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="tl-header">
+              <div>
+                <h3 class="tl-role">Machine Learning &amp; NLP Intern</h3>
+                <div class="tl-org">FlyRank AI — Semantic Intelligence &amp; NLP Systems</div>
+              </div>
+              <div class="tl-date">JUL 2026 – AUG 2026 · Remote</div>
+            </div>
+            
+            <ul class="tl-bullets">
+              <li>
+                <strong>Semantic Search Clustering:</strong> Engineered an unsupervised NLP pipeline using <span class="highlight-tag">sentence-transformers</span> and <span class="highlight-tag">HDBSCAN</span> to semantically cluster <strong>10,000+ unstructured search queries</strong>, reducing manual taxonomy categorization overhead by <strong>~40%</strong>.
+              </li>
+              <li>
+                <strong>Opportunity Scoring Engine:</strong> Designed a multi-variable scoring model in Python (<span class="highlight-tag">pandas</span>, <span class="highlight-tag">scikit-learn</span>) to evaluate intent gap opportunities across text queries based on competition density and volume metrics.
+              </li>
+              <li>
+                <strong>Text Preprocessing &amp; Pipeline Optimization:</strong> Implemented automated data ingestion and text normalization workflows, resolving schema inconsistencies and accelerating feature extraction pipelines by <strong>25%</strong>.
+              </li>
+              <li>
+                <strong>Actionable Analytical Deliverables:</strong> Built end-to-end reproducible Jupyter analytical frameworks that translate raw high-dimensional model outputs into structured, executive-ready gap analysis reports.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Experience 2: AI Engineering Intern -->
+        <div class="timeline-item alt fade-in-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="tl-header">
+              <div>
+                <h3 class="tl-role">AI Engineering Intern</h3>
+                <div class="tl-org">Skillfi (Powered by Anthropic)</div>
+              </div>
+              <div class="tl-date">JUN 2026 – JUL 2026 · Remote</div>
+            </div>
+            
+            <ul class="tl-bullets">
+              <li>
+                <strong>Autonomous AI Agent Architectures:</strong> Architected autonomous AI agent workflows using the <strong>Claude API</strong>, implementing advanced multi-turn prompt chaining, few-shot conditioning, and structured context optimization.
+              </li>
+              <li>
+                <strong>Model Context Protocol (MCP) Integration:</strong> Implemented Model Context Protocol (MCP) servers to securely interface LLMs with local filesystem assets, enterprise execution APIs, and external vector datastores.
+              </li>
+              <li>
+                <strong>Claude Code &amp; Automated Tooling:</strong> Embedded Claude Code into continuous development workflows for rapid debugging, algorithmic performance testing, and structured prompt lifecycle management.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-eyebrow">Featured Work</div>
+      <h2 class="section-title">Production &amp; Capstone Projects</h2>
+      <p class="section-subtitle">
+        High-performance systems spanning semantic NLP pipelines, zero-shot intent classifiers, real-time multiplayer AI backends, and facial biometrics.
+      </p>
+
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">All Systems</button>
+        <button class="filter-btn" data-filter="nlp">Semantic Search &amp; NLP</button>
+        <button class="filter-btn" data-filter="agents">AI Agents &amp; Real-Time</button>
+        <button class="filter-btn" data-filter="vision">Computer Vision</button>
+      </div>
+
+      <div class="projects-grid">
+        
+        <!-- Project 1: Automated Search Intent & Semantic Gap Finder -->
+        <div class="proj-card fade-in-up" data-category="nlp">
+          <div>
+            <div class="proj-top">
+              <span class="proj-cat-badge">NLP &amp; Clustering</span>
+              <span class="status-badge" style="font-size: 10px;">Capstone</span>
+            </div>
+            <h3 class="proj-title">Automated Search Intent &amp; Semantic Gap Finder</h3>
+            <p class="proj-desc">
+              End-to-end unsupervised pipeline that clusters raw search engine queries into semantic groups and identifies high-value keywords that lack strong landing pages or existing content coverage.
+            </p>
+          </div>
+
+          <div class="proj-metrics-box">
+            <div class="proj-metric-item">
+              <span class="p-val">10K+</span>
+              <span class="p-lbl">Query Capacity</span>
+            </div>
+            <div class="proj-metric-item">
+              <span class="p-val">~40%</span>
+              <span class="p-lbl">Overhead Cut</span>
+            </div>
+            <div class="proj-metric-item">
+              <span class="p-val">3-Class</span>
+              <span class="p-lbl">Intent Categorizer</span>
+            </div>
+          </div>
+
+          <div class="proj-stack">
+            <span>Python</span>
+            <span>sentence-transformers</span>
+            <span>all-MiniLM-L6-v2</span>
+            <span>UMAP</span>
+            <span>HDBSCAN</span>
+            <span>pandas</span>
+          </div>
+        </div>
+
+        <!-- Project 2: Content Opportunity & Competitor Keyword Cannibalization Analyzer -->
+        <div class="proj-card fade-in-up" data-category="nlp">
+          <div>
+            <div class="proj-top">
+              <span class="proj-cat-badge">NLP &amp; Similarity</span>
+              <span class="status-badge" style="font-size: 10px;">Capstone</span>
+            </div>
+            <h3 class="proj-title">Content Opportunity &amp; Competitor Keyword Cannibalization Analyzer</h3>
+            <p class="proj-desc">
+              Dense vector similarity engine detecting content overlap, keyword cannibalization across internal URLs, and semantic coverage gaps against competitor domains.
+            </p>
+          </div>
+
+          <div class="proj-metrics-box">
+            <div class="proj-metric-item">
+              <span class="p-val">Cosine</span>
+              <span class="p-lbl">Dense Similarity</span>
+            </div>
+            <div class="proj-metric-item">
+              <span class="p-val">TF-IDF</span>
+              <span class="p-lbl">Hybrid Embeddings</span>
+            </div>
+            <div class="proj-metric-item">
+              <span class="p-val">Heatmap</span>
+              <span class="p-lbl">Visual Matrix</span>
+            </div>
+          </div>
+
+          <div class="proj-stack">
+            <span>Python</span>
+            <span>spaCy</span>
+            <span>Scikit-Learn</span>
+            <span>Dense Embeddings</span>
+            <span>Matplotlib</span>
+            <span>Seaborn</span>
+          </div>
+        </div>
+
+        <!-- Project 3: Zero-Shot Intent Classifier with Rule-Based Fallbacks -->
+        <div class="proj-card fade-in-up" data-category="nlp agents">
+          <div>
+            <div class="proj-top">
+              <span class="proj-cat-badge">Transformers &amp; App</span>
+              <span class="status-badge" style="font-size: 10px;">Live App</span>
+            </div>
+            <h3 class="proj-title">Zero-Shot Intent Classifier with Rule-Based Fallbacks</h3>
+            <p class="proj-desc">
+              Interactive Streamlit classification app categorizing messy short-tail and long-tail user queries into custom business categories without labeled training data, backed by strict regex and keyword fallbacks.
+            </p>
+          </div>
+
+          <div class="proj-metrics-box">
+            <div class="proj-metric-item">
+              <span class="p-val">Zero-Shot</span>
+              <span class="p-lbl">MNLI Architecture</span>
+            </div>
+            <div class="proj-metric-item">
+              <span class="p-val">BART-Large</span>
+              <span class="p-lbl">Hugging Face</span>
+            </div>
+            <div class="proj-metric-item">
+              <span class="p-val">Streamlit</span>
+              <span class="p-lbl">Interactive UI</span>
+            </div>
+          </div>
+
+          <div class="proj-stack">
+            <span>Hugging Face</span>
+            <span>BART-large-MNLI</span>
+            <span>Pydantic</span>
+            <span>Streamlit</span>
+            <span>Python</span>
+          </div>
+        </div>
+
+        <!-- Project 4: Zizzly Interactive Multiplayer Platform -->
+        <div class="proj-card fade-in-up" data-category="agents">
+          <div>
+            <div class="proj-top">
+              <span class="proj-cat-badge">Real-Time &amp; GenAI</span>
+              <span class="status-badge" style="font-size: 10px;">Full-Stack</span>
+            </div>
+            <h3 class="proj-title">Zizzly – Interactive Multiplayer Platform</h3>
+            <p class="proj-desc">
+              Low-latency real-time multiplayer engagement platform featuring bidirectional WebSocket event broadcasting and autonomous AI modules that dynamically curate context-aware quizzes and live lobby states.
+            </p>
+          </div>
+
+          <div class="proj-metrics-box">
+            <div class="proj-metric-item">
+              <span class="p-val">&lt;50ms</span>
+              <span class="p-lbl">Broadcast Latency</span>
+            </div>
+            <div class="proj-metric-item">
+              <span class="p-val">AI-Gen</span>
+              <span class="p-lbl">Dynamic Quizzes</span>
+            </div>
+            <div class="proj-metric-item">
+              <span class="p-val">Multi-user</span>
+              <span class="p-lbl">Lobby Sync</span>
+            </div>
+          </div>
+
+          <div class="proj-stack">
+            <span>Node.js</span>
+            <span>WebSockets</span>
+            <span>Python</span>
+            <span>LLM API</span>
+            <span>Real-Time State</span>
+          </div>
+        </div>
+
+        <!-- Project 5: Face Recognition System -->
+        <div class="proj-card fade-in-up" data-category="vision">
+          <div>
+            <div class="proj-top">
+              <span class="proj-cat-badge">Computer Vision</span>
+              <span class="status-badge" style="font-size: 10px;">Biometrics</span>
+            </div>
+            <h3 class="proj-title">Real-Time Biometric Face Recognition System</h3>
+            <p class="proj-desc">
+              Deep biometric pipeline trained on 5,000+ facial samples, delivering robust 94% recognition accuracy across challenging angle and lighting variations with automated attendance tracking for 100+ registered profiles.
+            </p>
+          </div>
+
+          <div class="proj-metrics-box">
+            <div class="proj-metric-item">
+              <span class="p-val">94%</span>
+              <span class="p-lbl">Recognition Rate</span>
+            </div>
+            <div class="proj-metric-item">
+              <span class="p-val">5,000+</span>
+              <span class="p-lbl">Training Images</span>
+            </div>
+            <div class="proj-metric-item">
+              <span class="p-val">100+</span>
+              <span class="p-lbl">Active Users</span>
+            </div>
+          </div>
+
+          <div class="proj-stack">
+            <span>Python</span>
+            <span>OpenCV</span>
+            <span>FaceNet</span>
+            <span>dlib</span>
+            <span>Biometric Embeddings</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-eyebrow">Technical Capabilities</div>
+      <h2 class="section-title">Skills &amp; Engineering Toolkit</h2>
+      <p class="section-subtitle">
+        Core technologies and frameworks applied across production AI models, data pipelines, and intelligent agent systems.
+      </p>
+
+      <div class="skills-grid">
+        
+        <div class="skill-card fade-in-up">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+            AI &amp; LLM Frameworks
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-tag">LangChain</span>
+            <span class="skill-tag">LlamaIndex</span>
+            <span class="skill-tag">MCP Architecture</span>
+            <span class="skill-tag">Claude API</span>
+            <span class="skill-tag">Hugging Face</span>
+            <span class="skill-tag">Prompt Engineering</span>
+            <span class="skill-tag">Autonomous Agents</span>
+            <span class="skill-tag">Context Optimization</span>
+          </div>
+        </div>
+
+        <div class="skill-card fade-in-up">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            NLP &amp; Machine Learning
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-tag">sentence-transformers</span>
+            <span class="skill-tag">HDBSCAN</span>
+            <span class="skill-tag">UMAP</span>
+            <span class="skill-tag">Scikit-Learn</span>
+            <span class="skill-tag">spaCy</span>
+            <span class="skill-tag">NumPy</span>
+            <span class="skill-tag">Pandas</span>
+            <span class="skill-tag">Dense Embeddings</span>
+            <span class="skill-tag">Cosine Similarity</span>
+          </div>
+        </div>
+
+        <div class="skill-card fade-in-up">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Computer Vision &amp; Real-Time
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-tag">OpenCV</span>
+            <span class="skill-tag">FaceNet</span>
+            <span class="skill-tag">dlib</span>
+            <span class="skill-tag">Deep Biometrics</span>
+            <span class="skill-tag">WebSockets</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Streamlit</span>
+            <span class="skill-tag">Pydantic</span>
+          </div>
+        </div>
+
+        <div class="skill-card fade-in-up">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Languages &amp; Toolchain
+          </h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">SQLite</span>
+            <span class="skill-tag">PyCharm</span>
+            <span class="skill-tag">Jupyter Notebook</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Git / GitHub</span>
+            <span class="skill-tag">Linux</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & CERTIFICATIONS -->
+  <section id="about" style="background: rgba(14, 18, 27, 0.4);">
+    <div class="container">
+      <div class="edu-certs-grid">
+        
+        <div>
+          <div class="section-eyebrow">Academic Background</div>
+          <h2 class="section-title" style="font-size: 32px; margin-bottom: 24px;">Education</h2>
+
+          <div class="edu-card fade-in-up">
+            <h4>Bachelor of Technology in Computer Science</h4>
+            <div class="inst">University of Engineering and Management — Jaipur, India</div>
+            <div class="meta">
+              <span>Specialization: Artificial Intelligence &amp; Machine Learning</span>
+              <span style="color: var(--teal); font-weight: 600;">CGPA: 7.8</span>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint); margin-top: 6px;">
+              Aug 2023 – June 2027
+            </div>
+          </div>
+
+          <div class="edu-card fade-in-up">
+            <h4>Senior Secondary School (Class XII)</h4>
+            <div class="inst">Allahabad Public School — Subedarganj, Prayagraj</div>
+            <div class="meta">
+              <span>Science Stream (PCM)</span>
+              <span style="color: var(--cyan); font-weight: 600;">CGPA: 6.40 (60%)</span>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint); margin-top: 6px;">
+              Apr 2021 – Mar 2023
+            </div>
+          </div>
+
+          <div class="edu-card fade-in-up">
+            <h4>Secondary School Examination (Class X)</h4>
+            <div class="inst">Army Public School — New Cantt, Prayagraj</div>
+            <div class="meta">
+              <span>General Curriculum</span>
+              <span style="color: var(--indigo); font-weight: 600;">CGPA: 7.37</span>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint); margin-top: 6px;">
+              Apr 2011 – Mar 2021
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-eyebrow">Credentials</div>
+          <h2 class="section-title" style="font-size: 32px; margin-bottom: 24px;">Certifications</h2>
+
+          <div class="cert-item fade-in-up">
+            <div class="cert-icon">✓</div>
+            <div>
+              <h5>Generative AI: Working with Large Language Models</h5>
+              <p>LinkedIn Learning · Verified Credential</p>
+            </div>
+          </div>
+
+          <div class="cert-item fade-in-up">
+            <div class="cert-icon">✓</div>
+            <div>
+              <h5>Advanced NLP with Python for Machine Learning</h5>
+              <p>LinkedIn Learning · Verified Credential</p>
+            </div>
+          </div>
+
+          <div class="cert-item fade-in-up">
+            <div class="cert-icon">✓</div>
+            <div>
+              <h5>Introduction to Prompt Engineering for Generative AI</h5>
+              <p>LinkedIn Learning · Verified Credential</p>
+            </div>
+          </div>
+
+          <div class="cert-item fade-in-up">
+            <div class="cert-icon">✓</div>
+            <div>
+              <h5>Model Context Protocol &amp; Claude Agent Architecture</h5>
+              <p>Applied LLM Systems Specialization</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card fade-in-up">
+        <div class="section-eyebrow" style="justify-content: center;">Get in Touch</div>
+        <h2 class="gradient-text">Let's Build Intelligent Systems Together</h2>
+        <p>
+          I am actively looking for AI Engineering and Machine Learning roles where I can deploy semantic search pipelines, LLM agents, and high-performance ML models.
+        </p>
+
+        <div class="contact-buttons">
+          <a href="mailto:kunallion0445@gmail.com" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Send Email
+          </a>
+          <a href="https://linkedin.com/in/kunal-patel-78b29a324" target="_blank" rel="noopener" class="btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/kunal452" target="_blank" rel="noopener" class="btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+
+        <div class="contact-direct-info">
+          <div class="info-chip" onclick="copyToClipboard('kunallion0445@gmail.com', 'Email copied to clipboard!')">
+            <span>✉ kunallion0445@gmail.com</span>
+          </div>
+          <div class="info-chip" onclick="copyToClipboard('+919612039751', 'Phone number copied to clipboard!')">
+            <span>📞 +91 96120 39751</span>
+          </div>
+          <div>
+            <span>📍 Jaipur / Prayagraj, India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Kunal Patel — Engineered with Modern AI &amp; Semantic Intelligence Principles.</p>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <script>
+    // Typing animation in terminal header
+    const terminalCommands = [
+      "python -m flyrank.nlp_clustering --dataset=queries_10k.parquet",
+      "mcp-server --protocol=anthropic.claude --tools=semantic_search",
+      "model.evaluate_opportunity_gap(intent='Transactional', volume=9200)"
+    ];
+    let cmdIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typedEl = document.getElementById("typed-text");
+
+    function typeTerminal() {
+      const cur = terminalCommands[cmdIdx];
+      if (isDeleting) {
+        typedEl.textContent = cur.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        typedEl.textContent = cur.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let speed = isDeleting ? 25 : 55;
+
+      if (!isDeleting && charIdx === cur.length) {
+        speed = 2200;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        cmdIdx = (cmdIdx + 1) % terminalCommands.length;
+        speed = 400;
+      }
+
+      setTimeout(typeTerminal, speed);
+    }
+    typeTerminal();
+
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+    // Interactive NLP Sandbox logic
+    const queryInput = document.getElementById('sandbox-query');
+    const analyzeBtn = document.getElementById('analyze-btn');
+    const resIntent = document.getElementById('res-intent');
+    const resCluster = document.getElementById('res-cluster');
+    const resScore = document.getElementById('res-score');
+    const resBar = document.getElementById('res-bar');
+    const resAction = document.getElementById('res-action');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+
+    const mockCorpus = [
+      {
+        keywords: ['buy', 'price', 'pricing', 'subscription', 'plan', 'enterprise', 'cost', 'quote'],
+        intent: 'Transactional',
+        intentClass: 'intent-trans',
+        confidence: 91,
+        cluster: '#04: Enterprise AI Agent Pricing & Procurement',
+        scoreBase: 88.5,
+        action: 'High intent gap: Deploy direct high-converting landing page & pricing calculator'
+      },
+      {
+        keywords: ['how', 'what', 'cluster', 'tutorial', 'guide', 'learn', 'algorithm', 'explained', 'hdbscan', 'transformers'],
+        intent: 'Informational',
+        intentClass: 'intent-info',
+        confidence: 94,
+        cluster: '#01: Semantic Search & Embedding Vectorization',
+        scoreBase: 79.2,
+        action: 'High volume discovery query: Publish deep-dive technical architecture guide'
+      },
+      {
+        keywords: ['anthropic', 'login', 'docs', 'documentation', 'mcp', 'github', 'portal', 'api key'],
+        intent: 'Navigational',
+        intentClass: 'intent-nav',
+        confidence: 96,
+        cluster: '#03: Official Protocol Specs & Developer Docs',
+        scoreBase: 65.4,
+        action: 'Brand & protocol navigation: Ensure authoritative quick-start documentation link'
+      },
+      {
+        keywords: ['face', 'biometric', 'facenet', 'opencv', 'accuracy', 'dlib', 'camera'],
+        intent: 'Informational / Technical',
+        intentClass: 'intent-info',
+        confidence: 89,
+        cluster: '#02: Real-Time Computer Vision & Biometric Auth',
+        scoreBase: 84.1,
+        action: 'Niche domain search: Feature interactive benchmark & GitHub repo demo'
+      },
+      {
+        keywords: ['cannibalization', 'competitor', 'audit', 'overlap', 'seo', 'spacy', 'matrix'],
+        intent: 'Transactional / Commercial',
+        intentClass: 'intent-trans',
+        confidence: 92,
+        cluster: '#05: Content Matrix & Keyword Cannibalization Detection',
+        scoreBase: 91.8,
+        action: 'Critical opportunity: Deploy automated similarity heatmap comparison report'
+      }
+    ];
+
+    function analyzeText(text) {
+      const lower = text.toLowerCase();
+      let bestMatch = mockCorpus[0];
+      let maxScore = -1;
+
+      mockCorpus.forEach(item => {
+        let count = 0;
+        item.keywords.forEach(kw => {
+          if (lower.includes(kw)) count += 2;
+        });
+        if (count > maxScore) {
+          maxScore = count;
+          bestMatch = item;
+        }
+      });
+
+      // Compute dynamic score with minor randomized hash based on length
+      const variation = (text.length % 7) - 3;
+      const finalScore = Math.min(98.5, Math.max(52.0, (bestMatch.scoreBase + variation))).toFixed(1);
+
+      resIntent.innerHTML = `<span class="tag-intent ${bestMatch.intentClass}">${bestMatch.intent} (${bestMatch.confidence}%)</span>`;
+      resCluster.textContent = bestMatch.cluster;
+      resScore.textContent = `${finalScore} / 100`;
+      resBar.style.width = `${finalScore}%`;
+      resAction.textContent = bestMatch.action;
+    }
+
+    analyzeBtn.addEventListener('click', () => {
+      const q = queryInput.value.trim();
+      if (q) analyzeText(q);
+    });
+
+    queryInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const q = queryInput.value.trim();
+        if (q) analyzeText(q);
+      }
+    });
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        presetBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const q = btn.dataset.q;
+        queryInput.value = q;
+        analyzeText(q);
+      });
+    });
+
+    // Project filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projCards = document.querySelectorAll('.proj-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+
+        projCards.forEach(card => {
+          if (f === 'all' || card.dataset.category.includes(f)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Toast copy helper
+    function copyToClipboard(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        toastMsg.textContent = msg || 'Copied!';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      });
+    }
+  </script>
+</body>
+</html>
